@@ -1,6 +1,6 @@
 import*as F from'node:fs'
 const I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output'
-const Q=s=>({e:s}),V=Q('#VALUE!'),NA=Q('#N/A'),NU=Q('#NUM!'),RF=Q('#REF!'),DV=Q('#DIV/0!'),NM=Q('#NAME?'),CI=Q('#CIRC!'),X=v=>v?.e!==void 0,A=Array.isArray,TN=v=>typeof v=='number',TS=v=>typeof v=='string',TB=v=>typeof v=='boolean',FIN=x=>isFinite(x)?x:NU,MF=Math.floor,MT=Math.trunc
+const Q=s=>({e:s}),V=Q('#VALUE!'),NA=Q('#N/A'),NU=Q('#NUM!'),RF=Q('#REF!'),DV=Q('#DIV/0!'),NM=Q('#NAME?'),CI=Q('#CIRC!'),X=v=>v?.e!=null,A=Array.isArray,TN=v=>typeof v=='number',TS=v=>typeof v=='string',TB=v=>typeof v=='boolean',FIN=x=>isFinite(x)?x:NU,MF=Math.floor,MT=Math.trunc
 const N=v=>TN(v)?v:v==null?0:X(v)?v:TB(v)?v?1:0:(m=>m?m[2]?+m[1]/100:+m[1]:V)(/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(%?)\s*$/.exec(v))
 const T=v=>TS(v)?v:v==null?'':X(v)?v:TB(v)?v?'TRUE':'FALSE':String(Number(v.toPrecision(15)))
 const B=v=>TB(v)?v:X(v)?v:v==null?!1:TN(v)?v!=0:(v=v.toUpperCase())=='TRUE'?!0:v=='FALSE'?!1:V
